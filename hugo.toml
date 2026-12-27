@@ -1,11 +1,12 @@
 baseURL = 'http://localhost:1313/'
-languageCode = 'en'
-title = 'My Photographs'
+# languageCode = 'en'
+locale = 'en-US'
+title = 'My Photo gallery and blog'
 theme = 'gallery'
 
 [params]
   defaultTheme = "dark"
-  captionInfo = "Your film or camera here, e.g. Shot on 35mm film"
+  captionInfo = "Shot on Fujifilm XT50"
   [params.gallery]
     boxSpacing = 28
     targetRowHeight = 260

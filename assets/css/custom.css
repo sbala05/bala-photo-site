@@ -54,13 +54,6 @@ body > header nav.tabs a[aria-current="page"] { color: var(--text-1); }
   body > menu { display: none; }
 }
 
-/* tabs in place of the page title: the current one is underlined */
-nav.page-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem 2.25rem; margin: 0 auto 3rem; padding: 0 1.5rem; }
-nav.page-tabs a { font-size: 1.5rem; color: var(--text-2); text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 0.5rem; }
-nav.page-tabs a:hover { color: var(--text-1); }
-nav.page-tabs a[aria-current="page"] { color: var(--text-1); text-decoration-color: currentColor; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
 /* a one-line italic caption under a photo in a prose page */
 .prose p > em:only-child { display: block; margin-top: -1em; color: var(--text-2); font-size: 0.9rem; font-style: italic; }
 
