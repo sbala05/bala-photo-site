@@ -6,11 +6,30 @@
   --border-dark: #34332f;
 }
 body {
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-family: "Inter", system-ui, sans-serif;
   letter-spacing: 0.01em;
 }
-hgroup h1 { font-weight: 400; font-size: 1.5rem; line-height: 2rem; }
+h1, h2, h3 {
+  font-family: "Cormorant", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+hgroup h1 { font-size: 1.5rem; line-height: 2rem; }
 section.gallery { max-width: 1100px; padding-right: 1.5rem; padding-left: 1.5rem; }
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cormorant";
+  src: url("../fonts/cormorant-garamond-latin-wght-normal.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
 
 /* year shown on hover, bottom-left of each thumbnail */
 .gallery-item[data-year]::after {

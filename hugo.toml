@@ -1,7 +1,7 @@
 baseURL = 'http://balasanthanam.in/'
 # languageCode = 'en'
 locale = 'en-US'
-title = 'My Photo gallery and blog'
+title = 'My Photo Gallery and Journal'
 theme = 'gallery'
 
 [params]
