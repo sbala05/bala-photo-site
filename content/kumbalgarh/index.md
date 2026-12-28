@@ -1,0 +1,46 @@
+---
+title: "Kumbalgarh"
+weight: 20
+resources:
+  - src: "dscf6990.jpg"
+    params:
+      year: "2026"
+      tags: ["Kumbalgarh"]
+      rating: 5
+  - src: "dscf6998.jpg"
+    params:
+      tags: ["Kumbalgarh"]
+      rating: 5
+  - src: "dscf7011.jpg"
+    params:
+      tags: ["Kumbalgarh"]
+      rating: 5
+  - src: "dscf7013.jpg"
+    params:
+      tags: ["Kumbalgarh"]
+      rating: 5
+  - src: "dscf7022.jpg"
+    params:
+      tags: ["Kumbalgarh"]
+      rating: 5
+  - src: "dscf7083.jpg"
+    params:
+      year: "2026"
+      tags: ["Kumbalgarh"]
+      rating: 5
+  - src: "dscf7085.jpg"
+    params:
+      year: "2026"
+      tags: ["Kumbalgarh"]
+      rating: 5
+  - src: "dscf7086.jpg"
+    params:
+      year: "2026"
+      tags: ["Kumbalgarh"]
+      rating: 5
+  - src: "dscf7088.jpg"
+    params:
+      year: "2026"
+      tags: ["Kumbalgarh"]
+      rating: 5
+---
