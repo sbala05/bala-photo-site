@@ -14,7 +14,7 @@ h1, h2, h3 {
   font-weight: 500;
   letter-spacing: 0.02em;
 }
-hgroup h1 { font-size: 1.5rem; line-height: 2rem; }
+hgroup h1 { font-size: clamp(2rem, 4vw, 2.75rem); line-height: 1.15; }
 section.gallery { max-width: 1100px; padding-right: 1.5rem; padding-left: 1.5rem; }
 
 @font-face {
@@ -86,6 +86,10 @@ body > header nav.tabs a[aria-current="page"] { color: var(--text-1); }
 .journal-list article a:hover .j-title { text-decoration: underline; }
 @media (max-width: 640px) { .journal-list article a { grid-template-columns: 1fr; } .journal-list .j-desc { grid-column: 1; } }
 .journal-post hgroup time { color: var(--text-2); }
+.prose h1 { font-size: clamp(1.9rem, 3.5vw, 2.4rem); line-height: 1.2; }
+.prose h2 { font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1.25; }
+.prose h3 { font-size: clamp(1.3rem, 2.4vw, 1.6rem); line-height: 1.3; }
+.card > div > h2 { font-size: 1.25rem; line-height: 1.3; }
 .journal-post .prose { margin: 0 auto 3rem; padding: 0 1.5rem; }
 .journal-post .prose img { display: block; width: auto; height: auto; max-width: 100%; max-height: 75vh; margin: 0 auto; }
 .prose .caption { display: block; text-align: center; color: var(--text-2); font-size: 0.9rem; font-style: italic; }
@@ -112,3 +116,7 @@ body > header nav.tabs a[aria-current="page"] { color: var(--text-1); }
 /* series intro paragraph */
 .series-intro { max-width: 38rem; margin: 0 auto 2.25rem; padding: 0 1.5rem; line-height: 1.7; font-size: 1.05rem; }
 .series-intro p { margin: 0; }
+
+.home-section > h2 { font-size: clamp(1.6rem, 3vw, 2rem); line-height: 1.25; text-align: center; margin: 2rem 0 1.5rem; }
+.home-section > .galleries { max-width: 1100px; margin-right: auto; margin-left: auto; }
+.series-card { color: inherit; text-decoration: none; }

@@ -1,0 +1,22 @@
+{{ $keywords := . }}
+{{ $matches := slice }}
+{{ range site.RegularPages }}
+  {{ range .Resources.ByType "image" }}
+    {{ if ne .Params.hidden true }}
+      {{ $tags := .Params.tags | default slice }}
+      {{ $matched := false }}
+      {{ range $tags }}
+        {{ $tag := . }}
+        {{ range $keywords }}
+          {{ if eq (lower $tag) (lower .) }}
+            {{ $matched = true }}
+          {{ end }}
+        {{ end }}
+      {{ end }}
+      {{ if $matched }}
+        {{ $matches = $matches | append . }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $matches }}

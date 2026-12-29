@@ -1,0 +1,52 @@
+{{ define "main" }}
+  {{ partial "title.html" . }}
+  {{ partial "categories.html" }}
+
+  {{ $albums := slice }}
+  {{ range where .Pages "Params.private" "ne" true }}
+    {{ if gt (len (.Resources.ByType "image")) 0 }}
+      {{ $albums = $albums | append . }}
+    {{ end }}
+  {{ end }}
+  {{ with $albums }}
+    <section class="home-section">
+      <h2>Albums</h2>
+      <section class="galleries">
+        {{ range $albums }}
+          {{ partial "album-card.html" . }}
+        {{ end }}
+      </section>
+    </section>
+  {{ end }}
+
+  {{ $seriesCards := slice }}
+  {{ range site.Params.series }}
+    {{ $page := site.GetPage (printf "/series/%s" (.name | urlize)) }}
+    {{ $resources := partial "series-resources.html" .keywords }}
+    {{ if and $page (gt (len $resources) 0) }}
+      {{ $seriesCards = $seriesCards | append (dict "config" . "page" $page "count" (len $resources) "featured" (index $resources 0)) }}
+    {{ end }}
+  {{ end }}
+  {{ with $seriesCards }}
+    <section class="home-section">
+      <h2>Series</h2>
+      <section class="galleries">
+        {{ range $seriesCards }}
+          {{ $featured := .featured }}
+          {{ $thumbnail := $featured.Filter (slice images.AutoOrient (images.Process "fit 600x600")) }}
+          {{ $color := index $thumbnail.Colors 0 | default "transparent" }}
+          <a class="card series-card" href="{{ .page.RelPermalink }}" title="{{ .config.name }}">
+            <figure style="background-color: {{ $color }}">
+              <img class="lazyload" width="{{ $thumbnail.Width }}" height="{{ $thumbnail.Height }}" data-src="{{ $thumbnail.RelPermalink }}" alt="{{ .config.name }}" />
+            </figure>
+            <div>
+              <h2>{{ .config.name }}</h2>
+              {{ with .config.intro }}<p>{{ . | markdownify }}</p>{{ end }}
+              <p class="series-count">{{ .count }} {{ cond (eq .count 1) "photo" "photos" }}</p>
+            </div>
+          </a>
+        {{ end }}
+      </section>
+    </section>
+  {{ end }}
+{{ end }}

@@ -27,7 +27,7 @@ theme = 'gallery'
   weight = 50
 
 # Series appear as links above the gallery. A series is one or more keywords.
-# [[params.series]]
-#   name = "Harbour"
-#   keywords = ["Harbour", "Docks"]
-#   intro = "A short paragraph shown at the top of the series."
+[[params.series]]
+   name = "Frames"
+   keywords = ["Doorframes"]
+   intro = "My obsession with photographing door and window frames"

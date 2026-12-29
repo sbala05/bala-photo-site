@@ -1,33 +1,43 @@
-{{ with site.Params.series }}
-  {{ $res := $.Resources.ByType "image" }}
-  {{ $items := slice }}
-  {{ $intros := slice }}
-  {{ range . }}
-    {{ $kws := .keywords }}
-    {{ $name := .name }}
-    {{ with .intro }}{{ $intros = $intros | append (printf `<div class="series-intro" data-series="%s" hidden>%s</div>` ($name | htmlEscape) (. | markdownify)) }}{{ end }}
-    {{ $n := 0 }}
-    {{ range $res }}
-      {{ $p := .Params.tags | default slice }}
-      {{ $hit := false }}
-      {{ range $kws }}{{ if in $p . }}{{ $hit = true }}{{ end }}{{ end }}
-      {{ if $hit }}{{ $n = add $n 1 }}{{ end }}
-    {{ end }}
-    {{ if gt $n 0 }}
-      {{ $q := replace (urlquery (delimit $kws "|")) "+" "%20" }}
-      {{ $items = $items | append (printf `<a href="?tag=%s&amp;name=%s">%s</a> <span class="series-count">%d</span>` $q (replace (urlquery $name) "+" "%20") ($name | htmlEscape) $n) }}
+{{ $res := $.Resources.ByType "image" }}
+{{ if .Params.series }}
+  {{ $res = slice }}
+  {{ range site.Params.series }}
+    {{ if eq (lower .name) (lower $.Params.series) }}
+      {{ $res = partial "series-resources.html" .keywords }}
+      {{ with .intro }}<div class="series-intro">{{ . | markdownify }}</div>{{ end }}
     {{ end }}
   {{ end }}
-  {{ if $items }}
-    <p class="series-links"><span class="series-label">Series</span>{{ delimit $items " " | safeHTML }}</p>
-    <script>if (/[?&]tag=/.test(location.search)) document.currentScript.previousElementSibling.hidden = true;</script>
-    <div class="series-intros" hidden>{{ delimit $intros "" | safeHTML }}</div>
+{{ else }}
+  {{ with site.Params.series }}
+    {{ $items := slice }}
+    {{ $intros := slice }}
+    {{ range . }}
+      {{ $kws := .keywords }}
+      {{ $name := .name }}
+      {{ with .intro }}{{ $intros = $intros | append (printf `<div class="series-intro" data-series="%s" hidden>%s</div>` ($name | htmlEscape) (. | markdownify)) }}{{ end }}
+      {{ $n := 0 }}
+      {{ range $res }}
+        {{ $p := .Params.tags | default slice }}
+        {{ $hit := false }}
+        {{ range $kws }}{{ if in $p . }}{{ $hit = true }}{{ end }}{{ end }}
+        {{ if $hit }}{{ $n = add $n 1 }}{{ end }}
+      {{ end }}
+      {{ if gt $n 0 }}
+        {{ $q := replace (urlquery (delimit $kws "|")) "+" "%20" }}
+        {{ $items = $items | append (printf `<a href="?tag=%s&amp;name=%s">%s</a> <span class="series-count">%d</span>` $q (replace (urlquery $name) "+" "%20") ($name | htmlEscape) $n) }}
+      {{ end }}
+    {{ end }}
+    {{ if $items }}
+      <p class="series-links"><span class="series-label">Series</span>{{ delimit $items " " | safeHTML }}</p>
+      <script>if (/[?&]tag=/.test(location.search)) document.currentScript.previousElementSibling.hidden = true;</script>
+      <div class="series-intros" hidden>{{ delimit $intros "" | safeHTML }}</div>
+    {{ end }}
   {{ end }}
 {{ end }}
 <section class="gallery">
   <div id="gallery" style="visibility: hidden; height: 1px; overflow: hidden">
     {{ $images := slice }}
-    {{ range $image := where (.Resources.ByType "image") "Params.hidden" "ne" true }}
+    {{ range $image := where $res "Params.hidden" "ne" true }}
       {{ $title := "" }}
       {{ $date := "" }}
       {{ with $image.Meta }}
