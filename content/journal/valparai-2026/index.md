@@ -15,8 +15,26 @@ Single lane roads in TN are delight to drive. Approach is with 40 hairpin bends,
 
 ![Pollachi](./PXL_20261023_052711315.jpeg "Pollachi Roads")  ![Pollachi Valparai Road](./PXL_20261023_054528999.jpeg "Pollachi Valparai Road")  ![Complete view of Aliyar Reservoir from top](./PXL_20261023_061749681.jpeg "Complete view of Aliyar Reservoir from top")
 
-End 
 
 ## Briar Tea Bungalows
 
-Stay
+Stay at the Briar Tea Bungalows was very nice. We had the whole cottage for ourselves (for the lack of other customers) and got personal attention from the chef and the staff. It is in a forest buffer zone and was surreal to see the staff closing the cottage gate with electrified fence wires in the night. 
+
+![Colonial Tea Estate Bungalow](./PXL_20261023_124221318.jpg "Colonial Tea Estate Bungalow")
+
+## Wildlife Sightings
+
+We were lucky to see lot of different birds, Liontailed Macaques (one decided to climb on the car and check it out), Nilgiri Thar, Barking deer, Indian Gaur (Bison) and others. 
+
+![Nil;giri Thar](./DSCF6531.jpg)   ![](./DSCF6532.jpg)
+
+Curious Liontailed Macaque
+
+![LTM](./PXL_20261024_094040357.jpg) ![LTM](./PXL_20261024_093535603.jpg)
+
+Nice locales in valparai
+
+![Tea kadai](./PXL_20261024_061059652.jpg)
+
+![Nice house](./PXL_20261024_025800412~2.jpg)
+
