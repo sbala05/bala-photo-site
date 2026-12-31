@@ -27,11 +27,26 @@ resources:
       year: "2026"
       tags: ["Valparai"]
       rating: 5
+  - src: "dscf6555.jpg"
+    params:
+      year: "2026"
+      tags: ["Valparai"]
+      rating: 5
   - src: "dscf6578.jpg"
     params:
       year: "2026"
       tags: ["Valparai"]
       rating: 4
+  - src: "dscf6586.jpg"
+    params:
+      year: "2026"
+      tags: ["Valparai"]
+      rating: 5
+  - src: "dscf6597.jpg"
+    params:
+      year: "2026"
+      tags: ["Valparai"]
+      rating: 5
   - src: "dscf6601.jpg"
     params:
       year: "2026"
@@ -43,6 +58,11 @@ resources:
       tags: ["Valparai"]
       rating: 5
   - src: "dscf6625.jpg"
+    params:
+      year: "2026"
+      tags: ["Valparai"]
+      rating: 5
+  - src: "dscf6628.jpg"
     params:
       year: "2026"
       tags: ["Valparai"]
